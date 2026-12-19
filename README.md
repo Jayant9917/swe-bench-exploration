@@ -6,6 +6,11 @@ Personal learning and revision notes on SWE-bench and how AI coding agents are e
 
 - [SWE-bench](https://www.swebench.com/) — evaluates AI agents on real software issues.
 - [Terminal-Bench](https://www.tbench.ai/) — evaluates agent performance on terminal-based tasks and provides benchmark results.
+- [SWE-Bench Pro](https://labs.scale.com/leaderboard/swe_bench_pro?tab=public) — measures coding agents on complex, longer software engineering tasks.
+- [SWE-Lancer](https://openai.com/index/swe-lancer/) — evaluates freelance software engineering and technical decision-making tasks.
+- [SWE Atlas](https://scale.com/blog/swe-atlas-complete) — tests repository understanding, test creation and refactoring.
+- [LiveCodeBench](https://livecodebench.github.io/) — measures coding skills using regularly collected programming contest problems.
+- [Aider Polyglot](https://aider.chat/docs/leaderboards/) — compares code-writing and editing capabilities across programming languages.
 
 ## Revision notes
 
