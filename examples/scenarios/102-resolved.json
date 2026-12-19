@@ -1,0 +1,10 @@
+{
+  "instance_id": "sample__issue-102",
+  "agent_patch": "diff --git a/cart.py b/cart.py\n--- a/cart.py\n+++ b/cart.py\n@@ -1,2 +1,4 @@\n-def line_total(price, quantity):\n-    return price * quantity\n+def line_total(price, quantity):\n+    if quantity < 1:\n+        raise ValueError('invalid quantity')\n+    return price * quantity\n",
+  "patch_applied": true,
+  "test_results": {
+    "tests/test_cart.py::test_zero_quantity": "passed",
+    "tests/test_cart.py::test_negative_quantity": "passed",
+    "tests/test_cart.py::test_positive_quantity": "passed"
+  }
+}

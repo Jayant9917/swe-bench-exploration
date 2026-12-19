@@ -15,6 +15,7 @@ app.get("/", (_request, response) => {
       dataset: "/api/dataset",
       sampleRecord: "/api/dataset/sample__issue-101",
       sampleTask: "/api/tasks/sample__issue-101",
+      exampleEvaluations: "/api/evaluations/examples",
       submitEvaluation: "POST /api/evaluations",
       getEvaluation: "GET /api/evaluations/:id",
       scoreEvaluation: "POST /api/evaluations/:id/score",

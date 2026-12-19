@@ -35,6 +35,19 @@ Once the local server is running, open any of these links in your browser.
 - [Sample dataset](http://localhost:3000/api/dataset)
 - [Sample record and field explanations](http://localhost:3000/api/dataset/sample__issue-101)
 - [Agent task](http://localhost:3000/api/tasks/sample__issue-101)
+- [Eight sample evaluations and their scores](http://localhost:3000/api/evaluations/examples)
+
+### Browse all sample tasks
+
+| Task | Inspect dataset record | Agent-facing issue |
+|---|---|---|
+| User validation | [101](http://localhost:3000/api/dataset/sample__issue-101) | [Task 101](http://localhost:3000/api/tasks/sample__issue-101) |
+| Shopping cart | [102](http://localhost:3000/api/dataset/sample__issue-102) | [Task 102](http://localhost:3000/api/tasks/sample__issue-102) |
+| Pagination | [103](http://localhost:3000/api/dataset/sample__issue-103) | [Task 103](http://localhost:3000/api/tasks/sample__issue-103) |
+| Display names | [104](http://localhost:3000/api/dataset/sample__issue-104) | [Task 104](http://localhost:3000/api/tasks/sample__issue-104) |
+| Temperature | [105](http://localhost:3000/api/dataset/sample__issue-105) | [Task 105](http://localhost:3000/api/tasks/sample__issue-105) |
+
+Explore the [candidate patch collection](examples/scenarios/README.md) to compare successful, partial, regressing, skipped, missing-test, and failed-application cases.
 
 ## API
 
@@ -45,6 +58,7 @@ Once the local server is running, open any of these links in your browser.
 | GET | /api/dataset/:id | Inspect a dataset record and its fields |
 | GET | /api/tasks/:id | Retrieve the agent-facing task |
 | POST | /api/evaluations | Submit a simulated evaluation |
+| GET | /api/evaluations/examples | Browse sample candidate patches and calculated results |
 | GET | /api/evaluations/:id | Retrieve the evaluation |
 | POST | /api/evaluations/:id/score | Calculate the simulated score |
 

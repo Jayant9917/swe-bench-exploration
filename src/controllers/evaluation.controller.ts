@@ -3,6 +3,11 @@ import { evaluationSchema } from "../types/evaluation.types";
 import { findDatasetRecord } from "../services/dataset.service";
 import { calculateEvaluation, createEvaluation, findEvaluation } from "../services/evaluator.service";
 import { isCandidateDiff } from "../services/patch.service";
+import { listEvaluationExamples } from "../services/example.service";
+
+export function getExamples(_request: Request, response: Response) {
+  response.json(listEvaluationExamples());
+}
 
 export function submitEvaluation(request: Request, response: Response) {
   const parsed = evaluationSchema.safeParse(request.body);

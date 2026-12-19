@@ -1,0 +1,10 @@
+{
+  "instance_id": "sample__issue-105",
+  "agent_patch": "diff --git a/temperature.py b/temperature.py\n--- a/temperature.py\n+++ b/temperature.py\n@@ -1,2 +1,2 @@\n-def to_fahrenheit(celsius):\n-    return celsius + 32\n+def to_fahrenheit(celsius):\n+    return 32 + celsius * 1.8\n",
+  "patch_applied": true,
+  "test_results": {
+    "tests/test_temperature.py::test_boiling_point": "passed",
+    "tests/test_temperature.py::test_negative_forty": "passed",
+    "tests/test_temperature.py::test_freezing_point": "passed"
+  }
+}

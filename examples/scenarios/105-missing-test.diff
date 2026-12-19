@@ -1,0 +1,8 @@
+diff --git a/temperature.py b/temperature.py
+--- a/temperature.py
++++ b/temperature.py
+@@ -1,2 +1,2 @@
+-def to_fahrenheit(celsius):
+-    return celsius + 32
++def to_fahrenheit(celsius):
++    return 32 + 1.8 * celsius

@@ -1,0 +1,201 @@
+[
+  {
+    "id": "102-resolved",
+    "description": "Both invalid quantities are rejected and positive quantities still work.",
+    "request": "102-resolved.json",
+    "expected": {
+      "resolved": true,
+      "score": 1,
+      "FAIL_TO_PASS": {
+        "passed": [
+          "tests/test_cart.py::test_zero_quantity",
+          "tests/test_cart.py::test_negative_quantity"
+        ],
+        "unsuccessful": [],
+        "fraction": 1
+      },
+      "PASS_TO_PASS": {
+        "passed": [
+          "tests/test_cart.py::test_positive_quantity"
+        ],
+        "unsuccessful": [],
+        "fraction": 1
+      }
+    }
+  },
+  {
+    "id": "102-partial",
+    "description": "Negative quantities are rejected but zero is still accepted.",
+    "request": "102-partial.json",
+    "expected": {
+      "resolved": false,
+      "score": 0,
+      "FAIL_TO_PASS": {
+        "passed": [
+          "tests/test_cart.py::test_negative_quantity"
+        ],
+        "unsuccessful": [
+          "tests/test_cart.py::test_zero_quantity"
+        ],
+        "fraction": 0.5
+      },
+      "PASS_TO_PASS": {
+        "passed": [
+          "tests/test_cart.py::test_positive_quantity"
+        ],
+        "unsuccessful": [],
+        "fraction": 1
+      }
+    }
+  },
+  {
+    "id": "103-resolved",
+    "description": "Correct zero-based indexing fixes both page requests.",
+    "request": "103-resolved.json",
+    "expected": {
+      "resolved": true,
+      "score": 1,
+      "FAIL_TO_PASS": {
+        "passed": [
+          "tests/test_pagination.py::test_first_page",
+          "tests/test_pagination.py::test_second_page"
+        ],
+        "unsuccessful": [],
+        "fraction": 1
+      },
+      "PASS_TO_PASS": {
+        "passed": [
+          "tests/test_pagination.py::test_empty_collection",
+          "tests/test_pagination.py::test_beyond_end"
+        ],
+        "unsuccessful": [],
+        "fraction": 1
+      }
+    }
+  },
+  {
+    "id": "104-regression",
+    "description": "Whitespace is normalized but lowercasing breaks capitalization.",
+    "request": "104-regression.json",
+    "expected": {
+      "resolved": false,
+      "score": 0,
+      "FAIL_TO_PASS": {
+        "passed": [
+          "tests/test_names.py::test_trim",
+          "tests/test_names.py::test_repeated_spaces"
+        ],
+        "unsuccessful": [],
+        "fraction": 1
+      },
+      "PASS_TO_PASS": {
+        "passed": [
+          "tests/test_names.py::test_empty_name"
+        ],
+        "unsuccessful": [
+          "tests/test_names.py::test_capitalization"
+        ],
+        "fraction": 0.5
+      }
+    }
+  },
+  {
+    "id": "104-skipped",
+    "description": "A correct-looking patch has a skipped repair test, so the evidence is incomplete.",
+    "request": "104-skipped.json",
+    "expected": {
+      "resolved": false,
+      "score": 0,
+      "FAIL_TO_PASS": {
+        "passed": [
+          "tests/test_names.py::test_trim"
+        ],
+        "unsuccessful": [
+          "tests/test_names.py::test_repeated_spaces"
+        ],
+        "fraction": 0.5
+      },
+      "PASS_TO_PASS": {
+        "passed": [
+          "tests/test_names.py::test_capitalization",
+          "tests/test_names.py::test_empty_name"
+        ],
+        "unsuccessful": [],
+        "fraction": 1
+      }
+    }
+  },
+  {
+    "id": "105-missing-test",
+    "description": "The conversion looks correct, but the negative-temperature test was not reported.",
+    "request": "105-missing-test.json",
+    "expected": {
+      "resolved": false,
+      "score": 0,
+      "FAIL_TO_PASS": {
+        "passed": [
+          "tests/test_temperature.py::test_boiling_point"
+        ],
+        "unsuccessful": [
+          "tests/test_temperature.py::test_negative_forty"
+        ],
+        "fraction": 0.5
+      },
+      "PASS_TO_PASS": {
+        "passed": [
+          "tests/test_temperature.py::test_freezing_point"
+        ],
+        "unsuccessful": [],
+        "fraction": 1
+      }
+    }
+  },
+  {
+    "id": "105-patch-failure",
+    "description": "The diff targets a different file, so simulated application fails.",
+    "request": "105-patch-failure.json",
+    "expected": {
+      "resolved": false,
+      "score": 0,
+      "FAIL_TO_PASS": {
+        "passed": [],
+        "unsuccessful": [
+          "tests/test_temperature.py::test_boiling_point",
+          "tests/test_temperature.py::test_negative_forty"
+        ],
+        "fraction": 0
+      },
+      "PASS_TO_PASS": {
+        "passed": [],
+        "unsuccessful": [
+          "tests/test_temperature.py::test_freezing_point"
+        ],
+        "fraction": 0
+      }
+    }
+  },
+  {
+    "id": "105-resolved",
+    "description": "A different implementation performs the same conversion correctly.",
+    "request": "105-resolved.json",
+    "expected": {
+      "resolved": true,
+      "score": 1,
+      "FAIL_TO_PASS": {
+        "passed": [
+          "tests/test_temperature.py::test_boiling_point",
+          "tests/test_temperature.py::test_negative_forty"
+        ],
+        "unsuccessful": [],
+        "fraction": 1
+      },
+      "PASS_TO_PASS": {
+        "passed": [
+          "tests/test_temperature.py::test_freezing_point"
+        ],
+        "unsuccessful": [],
+        "fraction": 1
+      }
+    }
+  }
+]

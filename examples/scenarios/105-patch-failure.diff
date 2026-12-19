@@ -1,0 +1,8 @@
+diff --git a/legacy_temperature.py b/legacy_temperature.py
+--- a/legacy_temperature.py
++++ b/legacy_temperature.py
+@@ -1,2 +1,2 @@
+-def to_fahrenheit(celsius):
+-    return celsius + 32
++def to_fahrenheit(celsius):
++    return celsius * 1.8 + 32

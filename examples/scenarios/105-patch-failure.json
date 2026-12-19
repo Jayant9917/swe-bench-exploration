@@ -1,0 +1,6 @@
+{
+  "instance_id": "sample__issue-105",
+  "agent_patch": "diff --git a/legacy_temperature.py b/legacy_temperature.py\n--- a/legacy_temperature.py\n+++ b/legacy_temperature.py\n@@ -1,2 +1,2 @@\n-def to_fahrenheit(celsius):\n-    return celsius + 32\n+def to_fahrenheit(celsius):\n+    return celsius * 1.8 + 32\n",
+  "patch_applied": false,
+  "test_results": {}
+}

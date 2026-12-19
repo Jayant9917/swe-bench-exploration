@@ -1,0 +1,11 @@
+{
+  "instance_id": "sample__issue-104",
+  "agent_patch": "diff --git a/names.py b/names.py\n--- a/names.py\n+++ b/names.py\n@@ -1,2 +1,2 @@\n-def display_name(name):\n-    return name\n+def display_name(name):\n+    return ' '.join(name.strip().split())\n",
+  "patch_applied": true,
+  "test_results": {
+    "tests/test_names.py::test_trim": "passed",
+    "tests/test_names.py::test_repeated_spaces": "skipped",
+    "tests/test_names.py::test_capitalization": "passed",
+    "tests/test_names.py::test_empty_name": "passed"
+  }
+}

@@ -1,0 +1,10 @@
+diff --git a/cart.py b/cart.py
+--- a/cart.py
++++ b/cart.py
+@@ -1,2 +1,4 @@
+-def line_total(price, quantity):
+-    return price * quantity
++def line_total(price, quantity):
++    if quantity < 0:
++        raise ValueError('invalid quantity')
++    return price * quantity
