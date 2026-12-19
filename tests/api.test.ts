@@ -21,6 +21,9 @@ afterAll(async () => {
 });
 
 it("demonstrates the complete API evaluation workflow", async () => {
+  const home = await fetch(base + "/");
+  expect(home.status).toBe(200);
+  expect(await home.json()).toHaveProperty("endpoints.dataset", "/api/dataset");
   const benchmarks = await fetch(base + "/api/benchmarks");
   expect(await benchmarks.json()).toHaveLength(4);
   const dataset = await fetch(base + "/api/dataset");
