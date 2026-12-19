@@ -1,0 +1,22 @@
+{
+  "simulated": true,
+  "result": {
+    "resolved": true,
+    "score": 1,
+    "FAIL_TO_PASS": {
+      "passed": [
+        "tests/test_users.py::test_empty_user"
+      ],
+      "unsuccessful": [],
+      "fraction": 1
+    },
+    "PASS_TO_PASS": {
+      "passed": [
+        "tests/test_users.py::test_existing_user"
+      ],
+      "unsuccessful": [],
+      "fraction": 1
+    }
+  }
+}
+

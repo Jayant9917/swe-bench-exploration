@@ -1,0 +1,15 @@
+{
+  "instance_id": "sample__issue-101",
+  "repo": "example/project",
+  "base_commit": "abc123",
+  "problem_statement": "Fix incorrect user validation so empty usernames are rejected.",
+  "patch": "diff --git a/users.py b/users.py\n--- a/users.py\n+++ b/users.py\n@@ -1,2 +1,2 @@\n def valid_user(name):\n-    return True\n+    return bool(name)\n",
+  "test_patch": "diff --git a/tests/test_users.py b/tests/test_users.py\n--- a/tests/test_users.py\n+++ b/tests/test_users.py\n@@ -1,2 +1,5 @@\n def test_existing_user():\n     assert valid_user('Alice')\n+\n+def test_empty_user():\n+    assert not valid_user('')\n",
+  "FAIL_TO_PASS": [
+    "tests/test_users.py::test_empty_user"
+  ],
+  "PASS_TO_PASS": [
+    "tests/test_users.py::test_existing_user"
+  ]
+}
+

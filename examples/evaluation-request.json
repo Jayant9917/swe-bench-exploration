@@ -1,0 +1,9 @@
+{
+  "instance_id": "sample__issue-101",
+  "agent_patch": "diff --git a/users.py b/users.py\n--- a/users.py\n+++ b/users.py\n@@ -1,2 +1,2 @@\n def valid_user(name):\n-    return True\n+    return len(name) > 0\n",
+  "patch_applied": true,
+  "test_results": {
+    "tests/test_users.py::test_empty_user": "passed",
+    "tests/test_users.py::test_existing_user": "passed"
+  }
+}

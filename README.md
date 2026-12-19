@@ -1,1 +1,50 @@
-﻿# Software-engineering-bench
+# Software-engineering-bench
+
+A learning project for understanding SWE-bench and how coding agents are evaluated.
+
+## Learning path
+
+1. [Introduction](docs/01-introduction-to-swe-bench.md)
+2. [Benchmark variants](docs/02-types-of-swe-bench.md)
+3. [Dataset structure](docs/03-dataset-structure.md)
+4. [Dataset fields](docs/04-understanding-dataset-fields.md)
+5. [Evaluation workflow](docs/05-how-evaluation-works.md)
+6. [Test validation](docs/06-test-validation.md)
+7. [Scoring](docs/07-scoring-and-metrics.md)
+8. [Limitations](docs/08-limitations-and-challenges.md)
+
+## Run locally
+
+Requires Node.js 20+.
+
+```sh
+npm ci
+npm run dev
+```
+
+The server defaults to http://localhost:3000. Run `npm test` and `npm run build` to verify the project.
+
+## API
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | /api/benchmarks | List benchmark variants |
+| GET | /api/dataset | List sample records for learning |
+| GET | /api/dataset/:id | Inspect a dataset record and its fields |
+| GET | /api/tasks/:id | Retrieve the agent-facing task |
+| POST | /api/evaluations | Submit a simulated evaluation |
+| GET | /api/evaluations/:id | Retrieve the evaluation |
+| POST | /api/evaluations/:id/score | Calculate the simulated score |
+
+See [the sample dataset](dataset/README.md), [example submission](examples/evaluation-request.json) and [evaluation example](examples/evaluation-result.json).
+
+### Try an evaluation (PowerShell)
+
+```powershell
+Invoke-RestMethod http://localhost:3000/api/tasks/sample__issue-101
+$evaluation = Invoke-RestMethod -Method Post -Uri http://localhost:3000/api/evaluations -ContentType application/json -InFile examples/evaluation-request.json
+Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/evaluations/$($evaluation.id)/score"
+```
+
+The dataset routes are for evaluator-side study and include reference answers. The simulated agent uses the task route only, which provides the issue and starting repository. Submissions contain a candidate diff and supplied test outcomes. No code or patch is executed. Evaluation records are held in memory and reset when the server restarts. All reported results are educational simulations.
+
