@@ -29,5 +29,17 @@ describe("simulated scoring", () => {
   it("does not resolve when patch application fails", () => {
     expect(scoreEvaluation(task, { ...input, patch_applied: false }).resolved).toBe(false);
   });
+  it("treats a skipped repair test as unsuccessful", () => {
+    const result = scoreEvaluation(task, {
+      ...input, test_results: { ...input.test_results, [task.FAIL_TO_PASS[0]]: "skipped" },
+    });
+    expect(result.FAIL_TO_PASS).toEqual({ passed: [], unsuccessful: task.FAIL_TO_PASS, fraction: 0 });
+    expect(result.resolved).toBe(false);
+  });
+  it("handles a task with no preservation tests", () => {
+    const result = scoreEvaluation({ ...task, PASS_TO_PASS: [] }, input);
+    expect(result.PASS_TO_PASS).toEqual({ passed: [], unsuccessful: [], fraction: 1 });
+    expect(result.resolved).toBe(true);
+  });
 });
 
