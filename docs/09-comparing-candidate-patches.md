@@ -2,10 +2,10 @@
 
 Use the shopping-cart example to investigate why two candidate patches for the same issue can get different scores.
 
-1. Open [task 102](http://localhost:3000/api/tasks/sample__issue-102) and read its problem statement.
-2. Inspect the [dataset record](http://localhost:3000/api/dataset/sample__issue-102) and identify two repair tests and one preservation test.
+1. Open [task 102](../dataset/catalog.md#sample__issue-102) and read its problem statement.
+2. Inspect the [dataset record](../dataset/sample__issue-102.json) and identify two repair tests and one preservation test.
 3. Compare the [partial candidate](../examples/scenarios/102-partial.diff) and the [resolved candidate](../examples/scenarios/102-resolved.diff). The first rejects negative quantities while the second also rejects zero.
-4. Compare the [calculated example outcomes](http://localhost:3000/api/evaluations/examples).
+4. Compare the [calculated example outcomes](../examples/scenarios/results.md).
 
 | Candidate | Zero quantity | Negative quantity | Positive quantity | Repair fraction | Preservation fraction | Task score |
 |---|---|---|---|---:|---:|---:|
@@ -14,7 +14,7 @@ Use the shopping-cart example to investigate why two candidate patches for the s
 
 The partial fix earns diagnostic credit for one repair test but does not resolve the task. The resolved patch satisfies both groups.
 
-## Submit the two candidates yourself
+## Optional — submit the two candidates locally
 
 Run the server using `npm.cmd run dev` in one PowerShell terminal. In another terminal, from the project directory, run:
 

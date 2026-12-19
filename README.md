@@ -2,6 +2,21 @@
 
 A learning project for understanding SWE-bench and how coding agents are evaluated.
 
+## Learn directly on GitHub
+
+You can follow the complete learning workflow here without installing dependencies or starting the application.
+
+| Step | What to explore | GitHub resource |
+|---|---|---|
+| 1 | Understand benchmark variants and how task records work | [Benchmark variants](docs/02-types-of-swe-bench.md), [field guide](docs/04-understanding-dataset-fields.md) |
+| 2 | Inspect every sample issue, reference patch and test patch | [Dataset catalog — all five tasks](dataset/catalog.md) |
+| 3 | Compare candidate solutions | [Eight candidate patches and submissions](examples/scenarios/README.md) |
+| 4 | Examine pass/fail evidence and calculated scores | [Evaluation report](examples/scenarios/results.md), [calculated JSON results](examples/scenarios/results.json) |
+| 5 | Follow a complete worked example | [Partial vs. resolved patch](docs/09-comparing-candidate-patches.md) |
+| 6 | Understand and inspect the implementation | [Scoring service](src/services/scoring.service.ts), [dataset tests](tests/dataset.test.ts), [scenario tests](tests/examples.test.ts), [HTTP tests](tests/api.test.ts) |
+
+The sample data and results are fictional educational examples. All repository-relative links above work directly on GitHub.
+
 ## Learning path
 
 1. [Introduction](docs/01-introduction-to-swe-bench.md)
@@ -14,7 +29,7 @@ A learning project for understanding SWE-bench and how coding agents are evaluat
 8. [Limitations](docs/08-limitations-and-challenges.md)
 9. [Compare candidate patches](docs/09-comparing-candidate-patches.md)
 
-## Run locally
+## Optional — run the API locally
 
 Requires Node.js 20+.
 

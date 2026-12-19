@@ -18,6 +18,11 @@ describe("candidate patch examples", () => {
     expect(examples.map(example => example.id)).toEqual(expected.map(example => example.id));
   });
 
+  it("keeps the GitHub-readable result snapshot synchronized with the scorer", () => {
+    const published = JSON.parse(readFileSync("examples/scenarios/results.json", "utf8"));
+    expect(published).toEqual(examples);
+  });
+
   it.each(expected)("calculates the expected outcome for $id", scenario => {
     const example = examples.find(item => item.id === scenario.id)!;
     expect(example.simulated).toBe(true);
