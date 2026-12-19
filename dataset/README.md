@@ -2,8 +2,6 @@
 
 The fixtures are deliberately fictional. Each represents an issue with a reference solution diff, test diff, repair tests and maintenance tests. Example commit identifiers are placeholders.
 
-Read the [human-readable dataset catalog](catalog.md) for every issue, test requirement, and formatted reference diff directly on GitHub.
-
 | Task | Scenario | FAIL_TO_PASS | PASS_TO_PASS |
 |---|---|---:|---:|
 | [101](sample-task.json) | User validation | 1 | 1 |

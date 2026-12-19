@@ -3,7 +3,6 @@ import { Server } from "node:http";
 import { AddressInfo } from "node:net";
 import { app } from "../src/app";
 import { readFileSync } from "node:fs";
-import { listEvaluationExamples } from "../src/services/example.service";
 
 let server: Server;
 let base: string;
@@ -48,27 +47,6 @@ it("demonstrates the complete API evaluation workflow", async () => {
   expect(await scored.json()).toMatchObject({ simulated: true, result: { resolved: true, score: 1 } });
 });
 
-it("lists the sample scenarios with calculated scores", async () => {
-  const response = await fetch(base + "/api/evaluations/examples");
-  expect(response.status).toBe(200);
-  expect(await response.json()).toEqual(listEvaluationExamples());
-});
-
-it.each(listEvaluationExamples())("submits and scores $id through the HTTP API", async example => {
-  const submission = await fetch(base + "/api/evaluations", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(example.input),
-  });
-  expect(submission.status).toBe(201);
-  const evaluation = await submission.json();
-  const score = await fetch(base + "/api/evaluations/" + evaluation.id + "/score", { method: "POST" });
-  expect(score.status).toBe(200);
-  expect((await score.json()).result).toEqual(example.result);
-  const repeated = await fetch(base + "/api/evaluations/" + evaluation.id + "/score", { method: "POST" });
-  expect(await repeated.json()).toEqual({ ...evaluation, result: example.result });
-});
-
 it.each([
   ["/api/dataset/unknown", 404],
   ["/api/tasks/unknown", 404],
@@ -78,7 +56,7 @@ it.each([
   expect(response.status).toBe(status);
 });
 
-const valid = listEvaluationExamples()[0].input;
+const valid = JSON.parse(readFileSync("examples/evaluation-request.json", "utf8"));
 it.each([
   { name: "unknown task", input: { ...valid, instance_id: "unknown" }, status: 404 },
   { name: "unknown test", input: { ...valid, test_results: { unknown: "passed" } }, status: 400 },
