@@ -12,6 +12,7 @@ A learning project for understanding SWE-bench and how coding agents are evaluat
 6. [Test validation](docs/06-test-validation.md)
 7. [Scoring](docs/07-scoring-and-metrics.md)
 8. [Limitations](docs/08-limitations-and-challenges.md)
+9. [Compare candidate patches](docs/09-comparing-candidate-patches.md)
 
 ## Run locally
 
@@ -48,6 +49,8 @@ Once the local server is running, open any of these links in your browser.
 | Temperature | [105](http://localhost:3000/api/dataset/sample__issue-105) | [Task 105](http://localhost:3000/api/tasks/sample__issue-105) |
 
 Explore the [candidate patch collection](examples/scenarios/README.md) to compare successful, partial, regressing, skipped, missing-test, and failed-application cases.
+
+Follow the [worked patch comparison](docs/09-comparing-candidate-patches.md) to understand how different submissions for the same task produce different scores.
 
 ## API
 

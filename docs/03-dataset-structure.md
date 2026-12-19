@@ -6,7 +6,7 @@ Each record joins an issue with repository identity, the starting revision, refe
 
 Representation varies between releases. Some dataset exports serialize test lists as JSON strings, while others use native arrays. Newer harness tooling also supports task repositories with metadata and tests stored in separate files.
 
-This application reads the small, invented [sample-task.json](../dataset/sample-task.json). Zod validates its structure before the API uses it. The local schema intentionally expects native arrays.
+This application reads five invented [sample records](../dataset/README.md) containing 16 required test identifiers across both test groups. Zod validates each record before the API uses it. The local schema intentionally expects native arrays.
 
 Sources: [Dataset guide](https://github.com/SWE-bench/SWE-bench/blob/main/docs/guides/datasets.md), [harness changelog](https://github.com/SWE-bench/SWE-bench/blob/main/CHANGELOG.md).
 

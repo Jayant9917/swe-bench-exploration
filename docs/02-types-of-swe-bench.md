@@ -10,7 +10,7 @@
 
 A score is meaningful in relation to its dataset release and split. A percentage on the original benchmark cannot be directly interpreted as equivalent to the same percentage on Lite or Verified.
 
-The simulator exposes variant metadata through GET /api/benchmarks. It uses a single invented sample task independent of those datasets.
+The simulator exposes variant metadata through GET /api/benchmarks. Its five invented sample tasks are independent of those datasets.
 
 Sources: [Original benchmark](https://huggingface.co/datasets/princeton-nlp/SWE-bench), [Lite](https://www.swebench.com/lite), [Verified](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified), [Multimodal](https://www.swebench.com/multimodal.html).
 

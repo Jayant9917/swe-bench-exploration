@@ -9,5 +9,7 @@ Suppose a validation function accepts an empty username. A regression test for t
 
 The simulator requires an explicit passed status for every listed test. Failed, skipped and unreported tests are treated as unsuccessful for this exercise. Each submitted status is associated with a known test name to avoid counting arbitrary tests toward success.
 
+Compare [the candidate patch scenarios](../examples/scenarios/README.md) to see how each of those conditions affects the outcome.
+
 Official grading has variant-specific log parsing, handling for skipped tests and infrastructure errors. See [official grading code](https://github.com/SWE-bench/SWE-bench/blob/main/swebench/harness/grading.py).
 
