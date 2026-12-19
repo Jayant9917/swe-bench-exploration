@@ -4,7 +4,7 @@ import { findTask } from "../src/services/task.service";
 
 describe("dataset", () => {
   it("loads the example task", () => {
-    expect(listDataset()).toHaveLength(1);
+    expect(listDataset()).toHaveLength(5);
     expect(findDatasetRecord("sample__issue-101")?.patch).toBeTruthy();
   });
   it("selects only agent-facing fields", () => {

@@ -1,0 +1,15 @@
+{
+  "instance_id": "sample__issue-102",
+  "repo": "example/shopping-cart",
+  "base_commit": "def456",
+  "problem_statement": "Prevent a negative or zero quantity from reducing the shopping cart total. Valid positive quantities must still be priced correctly.",
+  "patch": "diff --git a/cart.py b/cart.py\n--- a/cart.py\n+++ b/cart.py\n@@ -1,2 +1,4 @@\n-def line_total(price, quantity):\n-    return price * quantity\n+def line_total(price, quantity):\n+    if quantity <= 0:\n+        raise ValueError('quantity must be positive')\n+    return price * quantity\n",
+  "test_patch": "diff --git a/tests/test_cart.py b/tests/test_cart.py\n--- a/tests/test_cart.py\n+++ b/tests/test_cart.py\n@@ -1,5 +1,13 @@\n import pytest\n from cart import line_total\n \n def test_positive_quantity():\n     assert line_total(5, 3) == 15\n+\n+def test_zero_quantity():\n+    with pytest.raises(ValueError):\n+        line_total(5, 0)\n+\n+def test_negative_quantity():\n+    with pytest.raises(ValueError):\n+        line_total(5, -2)\n",
+  "FAIL_TO_PASS": [
+    "tests/test_cart.py::test_zero_quantity",
+    "tests/test_cart.py::test_negative_quantity"
+  ],
+  "PASS_TO_PASS": [
+    "tests/test_cart.py::test_positive_quantity"
+  ]
+}

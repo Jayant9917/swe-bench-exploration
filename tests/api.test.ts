@@ -27,7 +27,7 @@ it("demonstrates the complete API evaluation workflow", async () => {
   const benchmarks = await fetch(base + "/api/benchmarks");
   expect(await benchmarks.json()).toHaveLength(4);
   const dataset = await fetch(base + "/api/dataset");
-  expect(await dataset.json()).toHaveLength(1);
+  expect(await dataset.json()).toHaveLength(5);
   const record = await fetch(base + "/api/dataset/sample__issue-101");
   expect(await record.json()).toHaveProperty("fieldMeanings.patch");
   const task = await fetch(base + "/api/tasks/sample__issue-101");

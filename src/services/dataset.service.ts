@@ -3,8 +3,12 @@ import { datasetSchema } from "../types/dataset.types";
 import { loadJson } from "../utils/json-loader";
 
 const records = [
-  datasetSchema.parse(loadJson(resolve(process.cwd(), "dataset/sample-task.json"))),
-];
+  "sample-task.json",
+  "sample__issue-102.json",
+  "sample__issue-103.json",
+  "sample__issue-104.json",
+  "sample__issue-105.json",
+].map(file => datasetSchema.parse(loadJson(resolve(process.cwd(), "dataset", file))));
 
 // Start the application from the repository root.
 export function listDataset() {

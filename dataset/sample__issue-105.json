@@ -1,0 +1,15 @@
+{
+  "instance_id": "sample__issue-105",
+  "repo": "example/temperature",
+  "base_commit": "b7c8d9",
+  "problem_statement": "Convert Celsius to Fahrenheit using the correct scale, including below-freezing temperatures. Preserve the freezing-point result.",
+  "patch": "diff --git a/temperature.py b/temperature.py\n--- a/temperature.py\n+++ b/temperature.py\n@@ -1,2 +1,2 @@\n-def to_fahrenheit(celsius):\n-    return celsius + 32\n+def to_fahrenheit(celsius):\n+    return celsius * 9 / 5 + 32\n",
+  "test_patch": "diff --git a/tests/test_temperature.py b/tests/test_temperature.py\n--- a/tests/test_temperature.py\n+++ b/tests/test_temperature.py\n@@ -1,4 +1,10 @@\n from temperature import to_fahrenheit\n \n def test_freezing_point():\n     assert to_fahrenheit(0) == 32\n+\n+def test_boiling_point():\n+    assert to_fahrenheit(100) == 212\n+\n+def test_negative_forty():\n+    assert to_fahrenheit(-40) == -40\n",
+  "FAIL_TO_PASS": [
+    "tests/test_temperature.py::test_boiling_point",
+    "tests/test_temperature.py::test_negative_forty"
+  ],
+  "PASS_TO_PASS": [
+    "tests/test_temperature.py::test_freezing_point"
+  ]
+}

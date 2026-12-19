@@ -1,0 +1,16 @@
+{
+  "instance_id": "sample__issue-104",
+  "repo": "example/text-tools",
+  "base_commit": "e4f5a6",
+  "problem_statement": "Normalize repeated whitespace and surrounding whitespace in a display name while preserving capitalization.",
+  "patch": "diff --git a/names.py b/names.py\n--- a/names.py\n+++ b/names.py\n@@ -1,2 +1,2 @@\n-def display_name(name):\n-    return name\n+def display_name(name):\n+    return ' '.join(name.split())\n",
+  "test_patch": "diff --git a/tests/test_names.py b/tests/test_names.py\n--- a/tests/test_names.py\n+++ b/tests/test_names.py\n@@ -1,7 +1,13 @@\n from names import display_name\n \n def test_capitalization():\n     assert display_name('Ada Lovelace') == 'Ada Lovelace'\n \n def test_empty_name():\n     assert display_name('') == ''\n+\n+def test_trim():\n+    assert display_name('  Ada  ') == 'Ada'\n+\n+def test_repeated_spaces():\n+    assert display_name('Ada   Lovelace') == 'Ada Lovelace'\n",
+  "FAIL_TO_PASS": [
+    "tests/test_names.py::test_trim",
+    "tests/test_names.py::test_repeated_spaces"
+  ],
+  "PASS_TO_PASS": [
+    "tests/test_names.py::test_capitalization",
+    "tests/test_names.py::test_empty_name"
+  ]
+}
