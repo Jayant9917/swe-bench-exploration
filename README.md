@@ -24,7 +24,17 @@ npm run dev
 
 The server defaults to http://localhost:3000. Run `npm test` and `npm run build` to verify the project.
 
-On Windows PowerShell, use `npm.cmd run dev` if `npm run dev` returns without starting the server. Open http://localhost:3000/ for the API directory.
+On Windows PowerShell, use `npm.cmd run dev` if `npm run dev` returns without starting the server.
+
+## Explore the API
+
+Once the local server is running, open any of these links in your browser.
+
+- [API directory](http://localhost:3000/)
+- [Benchmark types](http://localhost:3000/api/benchmarks)
+- [Sample dataset](http://localhost:3000/api/dataset)
+- [Sample record and field explanations](http://localhost:3000/api/dataset/sample__issue-101)
+- [Agent task](http://localhost:3000/api/tasks/sample__issue-101)
 
 ## API
 
