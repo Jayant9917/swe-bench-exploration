@@ -2,6 +2,11 @@
 
 Personal learning and revision notes on SWE-bench and how AI coding agents are evaluated.
 
+## Benchmark websites to explore
+
+- [SWE-bench](https://www.swebench.com/) — evaluates AI agents on real software issues.
+- [Terminal-Bench](https://www.tbench.ai/) — evaluates agent performance on terminal-based tasks and provides benchmark results.
+
 ## Revision notes
 
 1. [Introduction to SWE-bench](docs/01-introduction-to-swe-bench.md)
