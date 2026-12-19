@@ -23,6 +23,10 @@ Personal learning and revision notes on SWE-bench and how AI coding agents are e
 7. [Scoring and metrics](docs/07-scoring-and-metrics.md)
 8. [Limitations](docs/08-limitations-and-challenges.md)
 
+## Project idea
+
+[AI Benchmark Evaluation Orchestrator](project-idea/README.md) — a technical architecture learning project for running thousands of AI coding-agent evaluations using job queues, worker pools, isolated sandboxes, automated grading and a results dashboard. Includes a 6,000-execution scaling example and five architecture diagrams.
+
 ## Sample data
 
 The [five sample records](dataset/README.md) contain fictional repository details, issue descriptions, reference patches, test patches and expected test groups.
